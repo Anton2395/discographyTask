@@ -8,7 +8,9 @@
 import SwiftUI
 
 struct  InfoView: View {
+    
     var postList: [Post] = Post.getPostsList()
+    @Binding var titleOn: Bool
     
     var body: some View {
         NavigationView {
@@ -21,12 +23,13 @@ struct  InfoView: View {
                 }
                 
             }
-            .navigationTitle("Harry Styles")
+            .navigationTitle(titleOn ? "Harry Styles" : "")
         }
         
     }
 }
 
 #Preview {
-    InfoView()
+    @Previewable @State var titleOn = true
+    return InfoView(titleOn: $titleOn)
 }
