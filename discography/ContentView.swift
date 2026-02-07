@@ -8,15 +8,22 @@
 import SwiftUI
 
 struct ContentView: View {
+    
+    @AppStorage("titleOn") private var titleOn: Bool = true
+    @AppStorage("lineHight") private var lineHight = 100.0
     var body: some View {
         TabView {
-            InfoView()
+            InfoView(titleOn: $titleOn)
                 .tabItem {
                     Label("Info", systemImage: "music.note")
                 }
-            Text("Hello")
+            StatisticsView()
                 .tabItem {
-                    Label("Hello", systemImage: "swift")
+                    Label("Statistics", systemImage: "waveform.path.ecg.text")
+                }
+            SettingsView(titleOn: $titleOn)
+                .tabItem {
+                    Label("Settings", systemImage: "gearshape.fill")
                 }
         }
     }

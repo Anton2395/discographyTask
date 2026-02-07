@@ -5,6 +5,7 @@
 //  Created by Toha Shilin on 3.02.26.
 //
 
+import SwiftData
 import SwiftUI
 
 @main
@@ -13,5 +14,6 @@ struct discographyApp: App {
         WindowGroup {
             ContentView()
         }
+        .modelContainer(for: Post.self)
     }
 }
