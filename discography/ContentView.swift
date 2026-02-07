@@ -17,9 +17,9 @@ struct ContentView: View {
                 .tabItem {
                     Label("Info", systemImage: "music.note")
                 }
-            Text("Hello")
+            StatisticsView()
                 .tabItem {
-                    Label("Hello", systemImage: "swift")
+                    Label("Statistics", systemImage: "waveform.path.ecg.text")
                 }
             SettingsView(titleOn: $titleOn)
                 .tabItem {

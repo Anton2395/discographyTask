@@ -5,15 +5,16 @@
 //  Created by Toha Shilin on 3.02.26.
 //
 import SwiftUI
+import SwiftData
 
 struct SongLine: View {
-    var post: Post = Post.getPostsList()[3]
+    @Bindable var post: Post
     
     @AppStorage("lineHight") private var height = 100.0
     
     var body: some View {
         HStack {
-            post.image
+            Image(post.imageName)
                 .resizable()
                 .cornerRadius(12)
                 .frame(width: height, height: height)
@@ -27,5 +28,15 @@ struct SongLine: View {
 }
 
 #Preview {
-    SongLine()
+    do {
+        let config = ModelConfiguration(isStoredInMemoryOnly: true)
+        let container = try ModelContainer(for: Post.self, configurations: config)
+        
+        let example = Post(title: "test", songDescription: "test2", imageName: "SongSignOfTheTimes")
+        return SongLine(post: example)
+            .modelContainer(container)
+    } catch {
+        fatalError("samething wrong")
+    }
+    
 }

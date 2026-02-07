@@ -36,8 +36,8 @@ struct SettingsView: View {
                 SongLine(
                     post: Post(
                         title: "Title",
-                        description: "",
-                        image: Image(systemName: "person.crop.circle")
+                        songDescription: "",
+                        imageName: "person.crop.circle"
                     )
                 )
             }
